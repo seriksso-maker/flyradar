@@ -234,7 +234,7 @@
   .ap i{position:absolute;inset:8.5px;background:#e5322a;border:1px solid rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center}
   .ap i svg{width:8px;height:8px;display:block;transform:rotate(45deg)}
   .ap b{display:none;position:absolute;left:23px;top:6px;font:600 10px var(--mono);color:#ff9d96;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
-  #map.aplab .ap b{display:block}
+  #map.aplab .ap.maj b{display:block} #map.aplab2 .ap b{display:block}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
   .leaflet-popup-content{font:14px/1.4 var(--ui);margin:10px 14px}
   .leaflet-container a.leaflet-popup-close-button{color:var(--mute)}
@@ -629,11 +629,11 @@
   function updateAirports(){
     var z = map.getZoom();
     apMarkers.forEach(function(o){
-      var show = true;
+      var show = z >= 6 || o.major;
       if(show){ if(!apLayer.hasLayer(o.m)) apLayer.addLayer(o.m); }
       else if(apLayer.hasLayer(o.m)) apLayer.removeLayer(o.m);
     });
-    mapEl.classList.toggle('aplab', z>=5);
+    mapEl.classList.toggle('aplab', z>=5); mapEl.classList.toggle('aplab2', z>=7);
   }
   map.on('zoomend', updateAirports); updateAirports();
   // Engangstips om at flyplassene kan trykkes på
@@ -641,11 +641,11 @@
     var seen = false; try{ seen = localStorage.getItem('flyblikk_aptip') === '1'; }catch(e){}
     if(seen) return;
     var tip = document.createElement('div');
-    tip.style.cssText = 'position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:8000;max-width:min(88vw,340px);padding:10px 14px;border-radius:12px;background:rgba(10,16,23,.94);border:1px solid #ff3b30;color:#e8f1f8;font:500 13px/1.4 var(--ui);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .5s;cursor:pointer';
+    tip.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 118px);transform:translateX(-50%);z-index:8000;max-width:min(88vw,340px);padding:10px 14px;border-radius:12px;background:rgba(10,16,23,.94);border:1px solid #ff3b30;color:#e8f1f8;font:500 13px/1.4 var(--ui);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .5s;cursor:pointer';
     tip.innerHTML = '<span style="color:#ff6b60">●</span> Trykk på en rød flyplass-prikk for vær og live trafikk';
     function gone(){ if(!tip.parentNode) return; tip.style.opacity = 0; setTimeout(function(){ if(tip.parentNode) tip.parentNode.removeChild(tip); }, 600); try{ localStorage.setItem('flyblikk_aptip', '1'); }catch(e){} }
     tip.addEventListener('click', gone);
-    setTimeout(function(){ document.body.appendChild(tip); requestAnimationFrame(function(){ tip.style.opacity = 1; }); setTimeout(gone, 8000); }, 6500);
+    setTimeout(function(){ document.body.appendChild(tip); requestAnimationFrame(function(){ tip.style.opacity = 1; }); setTimeout(gone, 6000); }, 6500);
     map.once('popupopen', gone);
   })();
 
