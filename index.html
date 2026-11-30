@@ -232,7 +232,7 @@
   .ap.maj::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid rgba(255,59,48,.8);animation:apPulse 2.4s ease-out infinite;pointer-events:none}
   @keyframes apPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
   .ap i{position:absolute;inset:8.5px;background:#e5322a;border:1px solid rgba(0,0,0,.55);border-radius:50%;display:flex;align-items:center;justify-content:center}
-  .ap i svg{width:8px;height:8px;display:block;transform:rotate(45deg)}
+  .ap i svg{width:9px;height:9px;display:block;transform:none}
   .ap b{display:none;position:absolute;left:23px;top:6px;font:600 10px var(--mono);color:#ff9d96;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
   #map.aplab .ap.maj b{display:block} #map.aplab2 .ap b{display:block}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
@@ -618,7 +618,7 @@
   var showAps = true, apLayer = L.layerGroup().addTo(map), apMarkers = [];
   AIRPORTS.forEach(function(a){
     var m = L.marker([a[2],a[3]], {
-      icon:L.divIcon({className:'plane', html:'<div class="ap'+(a[4]?' maj':'')+'"><i><svg viewBox="0 0 24 24"><path d="'+PLANE_PATH+'" fill="#fff"/></svg></i><b>'+a[0]+'</b></div>', iconSize:[28,28], iconAnchor:[14,14]}),
+      icon:L.divIcon({className:'plane', html:'<div class="ap'+(a[4]?' maj':'')+'"><i><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 3.5h12l-1.6 5.5H7.6zM10 9h4l.8 11.5h-5.6zM6.5 20.5h11V23h-11z"/></svg></i><b>'+a[0]+'</b></div>', iconSize:[28,28], iconAnchor:[14,14]}),
       zIndexOffset:-1000, keyboard:false
     });
     m.bindPopup('<b>'+esc(a[1])+'</b> ('+a[0]+')<div class="wxp">Henter vær …</div><div class="apt" style="margin-top:8px;border-top:1px solid #2a3a4a;padding-top:6px"></div>', {minWidth:230});
